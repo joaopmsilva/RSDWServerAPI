@@ -4,7 +4,8 @@ Every setting the bot reads from `bot/.env`. Copy [`.env.example`](.env.example)
 start; only the two marked **required** are needed, and everything else has a sensible default.
 (`install.sh` writes this file for you.)
 
-After changing `.env`, restart the bot: `sudo systemctl restart rsdw-bot`.
+After changing `.env`, restart the bot: `sudo systemctl restart rsdw-bot`. Running `install.sh`
+again keeps what you changed.
 
 > [!WARNING]
 > `.env` holds your bot token, API token and server password. Keep it on the VPS only - it is

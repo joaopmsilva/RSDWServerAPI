@@ -71,6 +71,8 @@ ask() { # ask VAR "Question" "default" [secret]
     [ -n "$secret" ] && [ -n "$default" ] && shown="(keep current)"
     while true; do
         if [ -n "$secret" ]; then
+            # Nothing shows while typing, which looks like the prompt is stuck.
+            echo "  ${DIM}Hidden as you type: paste it (right-click, or Ctrl+Shift+V) and press Enter.${N}"
             read -r -s -p "  ${B}$question${N}${shown:+ ${DIM}[$shown]${N}}: " reply <"$TTY"; echo
         else
             read -r -p "  ${B}$question${N}${shown:+ ${DIM}[$shown]${N}}: " reply <"$TTY"
@@ -168,18 +170,45 @@ if [ -f "$ANSWERS" ]; then
     # shellcheck disable=SC1090
     . "$ANSWERS"
 fi
+# What's in the bot's .env and the game's ini wins over the saved answers, so a
+# setting changed by hand (sudo nano) isn't undone by running this again.
+CHANGED_BY_HAND=
+from_file() { # from_file VAR file key [empty_ok] - VAR takes the file's value when the key is set there
+    local value
+    grep -q "^$3=" "$2" 2>/dev/null || return 0
+    value=$(get_key "$2" "$3")
+    value="${value%$'\r'}"
+    if [[ "$value" == \"*\" ]]; then value="${value:1:-1}"; fi
+    if [ -z "$value" ] && [ "${4:-}" != empty_ok ]; then return 0; fi
+    if [ "$value" != "${!1:-}" ]; then
+        printf -v "$1" '%s' "$value"
+        CHANGED_BY_HAND+=" $3"
+    fi
+}
+from_file A_DISCORD_TOKEN "$BOT_DIR/.env" DISCORD_TOKEN
+from_file A_ADMIN_IDS "$BOT_DIR/.env" ADMIN_USER_IDS
+from_file A_CONNECT "$BOT_DIR/.env" CONNECT_ADDRESS
+from_file A_RESTART_AT "$BOT_DIR/.env" DAILY_RESTART
+from_file A_OWNER_ID "$GAME_INI" OwnerId
+from_file A_SERVER_NAME "$GAME_INI" ServerName
+from_file A_WORLD_NAME "$GAME_INI" DefaultWorldName
+from_file A_WORLD_PASSWORD "$GAME_INI" WorldPassword empty_ok
 if [ ! -f "$ANSWERS" ]; then
-    A_DISCORD_TOKEN=$(get_key "$BOT_DIR/.env" DISCORD_TOKEN)
-    A_ADMIN_IDS=$(get_key "$BOT_DIR/.env" ADMIN_USER_IDS)
-    A_CONNECT=$(get_key "$BOT_DIR/.env" CONNECT_ADDRESS)
-    A_RESTART_AT=$(get_key "$BOT_DIR/.env" DAILY_RESTART)
-    A_OWNER_ID=$(get_key "$GAME_INI" OwnerId)
-    A_SERVER_NAME=$(get_key "$GAME_INI" ServerName)
-    A_WORLD_NAME=$(get_key "$GAME_INI" DefaultWorldName)
-    A_WORLD_PASSWORD=$(get_key "$GAME_INI" WorldPassword)
     max=$(get_key "$BOT_DIR/.env" MAX_PLAYERS); [ "${max:-0}" != 0 ] && A_MAX_PLAYERS=$max
-    [ -n "$(get_key "$BOT_DIR/.env" DISCORD_TOKEN)" ] && warn "Found an existing install - its settings are filled in below."
+    [ -n "${A_DISCORD_TOKEN:-}" ] && warn "Found an existing install - its settings are filled in below."
+elif [ -n "$CHANGED_BY_HAND" ]; then
+    warn "Keeping what you changed by hand since the last run:$CHANGED_BY_HAND"
 fi
+save_answers() {
+    umask 077
+    {
+        echo '# Answers from install.sh - run "sudo bash install.sh --reconfigure" to change them.'
+        for v in A_OWNER_ID A_SERVER_NAME A_WORLD_NAME A_WORLD_PASSWORD A_ADMIN_PASSWORD A_PORT A_MAX_PLAYERS A_DISCORD_TOKEN A_ADMIN_IDS A_RESTART_AT A_CONNECT; do
+            printf '%s=%q\n' "$v" "${!v:-}"
+        done
+    } >"$ANSWERS"
+    umask 022
+}
 PUBLIC_IP=$(curl -4 -fsS --max-time 5 https://api.ipify.org 2>/dev/null || hostname -I | awk '{ print $1 }')
 
 check_token() { # the HTTP status Discord gives the token
@@ -246,17 +275,15 @@ EOF
     [[ "$A_RESTART_AT" =~ ^([01]?[0-9]|2[0-3]):[0-5][0-9]$ ]] || { warn "Not a time like 05:00 - using 05:00."; A_RESTART_AT=05:00; }
     ask_required A_CONNECT "Address players connect to" "${A_CONNECT:-$PUBLIC_IP:$A_PORT}"
 
-    umask 077
-    {
-        echo '# Answers from install.sh - run "sudo bash install.sh --reconfigure" to change them.'
-        for v in A_OWNER_ID A_SERVER_NAME A_WORLD_NAME A_WORLD_PASSWORD A_ADMIN_PASSWORD A_PORT A_MAX_PLAYERS A_DISCORD_TOKEN A_ADMIN_IDS A_RESTART_AT A_CONNECT; do
-            printf '%s=%q\n' "$v" "${!v}"
-        done
-    } >"$ANSWERS"
-    umask 022
+    save_answers
     ok "Saved your answers in $ANSWERS"
 else
+    [ -n "$CHANGED_BY_HAND" ] && save_answers
     ok "Using your saved answers ($ANSWERS). To change them: sudo bash $SELF --reconfigure"
+    # A wrong token means a bot that never comes online - say so now, not never.
+    if [ "$(check_token "${A_DISCORD_TOKEN:-}")" = 401 ]; then
+        warn "Discord says the bot token is wrong, so the bot can't log in. Fix it with: sudo bash $SELF --reconfigure"
+    fi
 fi
 
 # A running server is stopped for the update; say who'd be kicked.
