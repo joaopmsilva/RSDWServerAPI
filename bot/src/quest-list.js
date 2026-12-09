@@ -49,7 +49,7 @@ const BUILT_IN = [
     ['Biohazard', false, false, 'Dowdun Reach', 'Attack and pick up the lootdrop of the corrupted raven in The Courtyard.'],
     ['Wanted!', false, false, 'Dowdun Reach', 'Speak to Vannaka in The Courtyard.'],
     ["What's Theirs is Mine!", false, false, 'Dowdun Reach', 'Speak to Doric next to the Dreaming Stone in The Nexus.'],
-    ['True Devotee', false, false, 'Dowdun Reach', ''], // 1.1
+    ['True Devotee', false, false, 'Dowdun Reach', 'Interact with the Zamorak statue, about 110 m west of the Cathedral.'], // 1.1, from the game's files
     ['Contact!', false, false, 'Umbral Sands', 'Speak to Avisk Crystal in Dunes of Uzzer.'],
     ['Brink of Extinction', false, false, 'Umbral Sands', 'Speak to Zi at The Burning Spire, south of the Sinking Pyramid.'],
     ['Mapping The Sands I', false, false, 'Umbral Sands', 'Speak to Anamcara in Alcarrid Camp.'],

@@ -140,8 +140,7 @@ const QUEST_IDS = {
     Quest_UMS_MappingTheSands2: 'Mapping The Sands II',
     Quest_Ums_SQ_ReelDowner: 'A Reel Downer', // 1.0.2
     Quest_PenguinHunting: 'Penguin Hunting', // 1.0.2's penguin hunt, a secondary quest since 1.1 but not on the wiki's quest list
-    // 1.1 (Luminance). The god quests start at that god's statue; True Devotee
-    // (Dowdun Reach) as Zamorak's is the best match rather than certain.
+    // 1.1 (Luminance), names from the quests' own data (RSDWArchive, 1.1.0.1).
     Quest_BR_FTUE_Prayer: 'Know It In Your Bones',
     Quest_LU_RovingElves: 'Roving Elves',
     Quest_SaradominAlignment: "Saradomin's Grace",
