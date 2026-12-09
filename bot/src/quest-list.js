@@ -64,9 +64,11 @@ export const questList = () => quests;
 
 const linkLabel = text => text.replace(/\[\[([^\]|]+)\|([^\]]+)\]\]/g, '$2').replace(/\[\[([^\]]+)\]\]/g, '$1');
 const plain = text => linkLabel(String(text || '')).replace(/<[^>]+>/g, '').replace(/''+/g, '').replace(/\{\{[^}]*\}\}/g, '').replace(/\s+/g, ' ').trim();
-// "Black Knight's Fortress" and "Black Knight Fortress" are the same quest: the
-// wiki and the game don't always agree on a possessive.
-export const questKey = title => String(title || '').toLowerCase().replace(/'s\b/g, '').replace(/[^a-z0-9]/g, '');
+// "Black Knight's Fortress" and "Black Knight Fortress", "Cook's Assistant" and
+// "Cooks Assistant" (from the game's id) are the same quest: the wiki and the game
+// don't always agree on a possessive, so a word's final s doesn't count.
+export const questKey = title => String(title || '').toLowerCase().replace(/['’]/g, '')
+    .split(/[^a-z0-9]+/).map(w => w.replace(/s$/, '')).join('');
 
 // The two tables of the wiki's List of quests: primary quests, then secondary
 // ones. Columns are found by their headings ("Quests", "Region/area",
