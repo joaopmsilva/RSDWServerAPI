@@ -2,6 +2,7 @@
 #include "dom_engine.h"
 #include "native_call.h"
 #include "process_event.h"
+#include "reflection.h"
 #include "../utils/logger.h"
 #include "../utils/memory.h"
 
@@ -14,8 +15,9 @@ namespace {
 
 using namespace DomEngine;
 
-// UItemData::MaxStackSize - Source: RSDWSDK/CppSDK/SDK/Dominion_classes.hpp:4748
-constexpr uintptr_t kMaxStackSize = 0x124;
+// UItemData::MaxStackSize, when reflection can't find it. Game 1.1 moved it
+// from 0x124 (UE4SS header dump of the 1.1 server).
+constexpr uintptr_t kMaxStackSize = 0x19C;
 
 // DominionRuntimeBlueprintLibrary_TryGiveItemToPlayer - Source: Assertions.inl
 struct GiveParams {
@@ -69,6 +71,9 @@ std::vector<ItemInfo> ListLoaded() {
     Engine* engine = g_Engine;
     if (!engine || !engine->IsInitialized()) return items;
 
+    int32_t found = Reflect::Offset("ItemData", "MaxStackSize");
+    uintptr_t maxStackSize = found >= 0 ? (uintptr_t)found : kMaxStackSize;
+
     int32_t count = engine->GetObjectCount();
     for (int32_t i = 0; i < count; i++) {
         uintptr_t object = engine->GetObjectByIndex(i);
@@ -81,7 +86,7 @@ std::vector<ItemInfo> ListLoaded() {
         ItemInfo info;
         info.name = name;
         info.object = object;
-        info.maxStackSize = Mem::ReadI32(object + kMaxStackSize);
+        info.maxStackSize = Mem::ReadI32(object + maxStackSize);
         items.push_back(info);
     }
 

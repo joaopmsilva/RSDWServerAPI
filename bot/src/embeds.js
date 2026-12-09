@@ -250,7 +250,7 @@ export function questsEmbed(profile) {
     // The next main quest, and where to pick it up.
     const next = primary.find(q => q.state !== 'done');
     if (next && next.state === 'todo') {
-        embed.addFields({ name: '⭐ Next main quest', value: `**${next.title}** · ${next.region}\n📍 ${next.start}`.slice(0, 1024) });
+        embed.addFields({ name: '⭐ Next main quest', value: `**${next.title}** · ${next.region}${next.start ? `\n📍 ${next.start}` : ''}`.slice(0, 1024) });
     }
 
     // Everything not started yet, by region in story order (as the main quests

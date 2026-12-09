@@ -245,7 +245,8 @@ std::vector<PlayerInfo> Engine::ScanPlayers() const {
 
     std::unordered_map<std::string, std::string> characterNames;
     if (isDominionGameState) {
-        uintptr_t displayNames = Mem::ReadPtr(gameState + Offsets::DomGameState_DisplayNameComponent);
+        uintptr_t displayNames = Mem::ReadPtr(gameState + FieldOffset("DominionGameStateBase", "DisplayNameComponent",
+                                                                      Offsets::DomGameState_DisplayNameComponent));
         if (displayNames) {
             uintptr_t listAddress = displayNames + Offsets::DisplayName_OriginalCharacterNames;
             if (Mem::Readable((void*)listAddress, sizeof(FUEArray))) {

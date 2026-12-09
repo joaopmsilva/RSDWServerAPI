@@ -8,9 +8,9 @@
 Answer a few questions and get a running server with live skills and leaderboards, two-way chat,
 a 🐧 penguin hunt leaderboard, raid alerts, automatic backups and updates, and full control from Discord.
 
-![Mod](https://img.shields.io/badge/mod-v0.10.2-8b5cf6?style=for-the-badge)
-![Bot](https://img.shields.io/badge/bot-v0.18.1-5865F2?style=for-the-badge&logo=discord&logoColor=white)
-![Game](https://img.shields.io/badge/Dragonwilds-1.0.2-c9a227?style=for-the-badge)
+![Mod](https://img.shields.io/badge/mod-v0.10.3-8b5cf6?style=for-the-badge)
+![Bot](https://img.shields.io/badge/bot-v0.18.2-5865F2?style=for-the-badge&logo=discord&logoColor=white)
+![Game](https://img.shields.io/badge/Dragonwilds-1.1-c9a227?style=for-the-badge)
 ![Linux](https://img.shields.io/badge/Ubuntu%20%7C%20Debian-one%20command-FCC624?style=for-the-badge&logo=linux&logoColor=black)
 ![License](https://img.shields.io/badge/license-MIT-22c55e?style=for-the-badge)
 
@@ -439,7 +439,7 @@ small Node.js app, so both fit panel-based hosting (Pterodactyl, Pelican and oth
 | [**DEPLOY.md**](DEPLOY.md) | Setting it all up by hand, and the developer's update scripts |
 | [**HOSTING.md**](HOSTING.md) | For game server hosts |
 | [**📜 Quest guides**](https://joaopmsilva.github.io/dragonwilds-quests/) | Every Dragonwilds quest and activity guide, by the same author |
-| [**🐧 Penguin map**](https://joaopmsilva.github.io/dragonwilds-penguins/) | All 208 penguin spots on an interactive map |
+| [**🐧 Penguin map**](https://joaopmsilva.github.io/dragonwilds-penguins/) | All 223 penguin spots on an interactive map |
 
 ## 🤝 Contributing
 

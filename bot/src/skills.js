@@ -16,7 +16,7 @@ const CATALOG = [
     { key: 'attack', name: 'Attack', category: 'combat', emoji: '🗡️', icon: true, aliases: ['att', 'atk', 'melee'] },
     { key: 'magic', name: 'Magic', category: 'combat', emoji: '🔮', icon: true, aliases: ['mage'] },
     { key: 'ranged', name: 'Ranged', category: 'combat', emoji: '🏹', icon: true, aliases: ['range', 'ranging', 'archery'] },
-    { key: 'prayer', name: 'Prayer', category: 'combat', emoji: '🙏', icon: true, aliases: ['pray'], unreleased: true },
+    { key: 'prayer', name: 'Prayer', category: 'combat', emoji: '🙏', icon: true, aliases: ['pray'] }, // 1.1
     { key: 'mining', name: 'Mining', category: 'gathering', emoji: '⛏️', icon: true, aliases: ['mine'] },
     { key: 'woodcutting', name: 'Woodcutting', category: 'gathering', emoji: '🪓', icon: true, aliases: ['wc', 'woodcut', 'wood'] },
     { key: 'farming', name: 'Farming', category: 'gathering', emoji: '🌱', icon: true, aliases: ['farm'] },

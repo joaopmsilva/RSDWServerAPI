@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { config } from './config.js';
-import { questList } from './quest-list.js';
+import { questKey, questList } from './quest-list.js';
 
 // "Quest_FH_MirrorMirror" -> "Mirror Mirror", for when the game's own name
 // couldn't be read (mod 0.6.0 read only a few; 0.6.1 asks the game).
@@ -116,7 +116,7 @@ export function questName(q) {
     if (QUEST_IDS[q.id]) return QUEST_IDS[q.id];
     const pretty = prettify(q.id);
     // The wiki's quest list (built in, so it works before the wiki has loaded), then its Quests category.
-    const listed = questList().find(t => squash(t.title) === squash(pretty));
+    const listed = questList().find(t => questKey(t.title) === questKey(pretty));
     return listed?.title || wikiTitles.get(squash(pretty)) || wikiTitles.get(squash(String(q.id).replace(/^Quest_/i, ''))) || pretty;
 }
 
@@ -133,13 +133,21 @@ const QUEST_IDS = {
     Quest_FTUE_Farming: 'Growing Pains',
     Quest_DR_FTUE_Fishing: 'Shrimp Catcher',
     Quest_DeathQuestMain: 'Withering Heights',
-    Quest_DR_MainQuest: "Black Knight's Fortress",
+    Quest_DR_MainQuest: 'Black Knight Fortress',
     Quest_SW_MainQuest: 'Regicide',
     Quest_UmS_MainQuest: "Icthlarin's Little Helper",
     Quest_UMS_MappingTheSands: 'Mapping The Sands I',
     Quest_UMS_MappingTheSands2: 'Mapping The Sands II',
     Quest_Ums_SQ_ReelDowner: 'A Reel Downer', // 1.0.2
-    Quest_PenguinHunting: 'Penguin Hunting', // 1.0.2's penguin hunt - an activity, not on the wiki's quest list
+    Quest_PenguinHunting: 'Penguin Hunting', // 1.0.2's penguin hunt, a secondary quest since 1.1 but not on the wiki's quest list
+    // 1.1 (Luminance). The god quests start at that god's statue; True Devotee
+    // (Dowdun Reach) as Zamorak's is the best match rather than certain.
+    Quest_BR_FTUE_Prayer: 'Know It In Your Bones',
+    Quest_LU_RovingElves: 'Roving Elves',
+    Quest_SaradominAlignment: "Saradomin's Grace",
+    Quest_GuthixAlignment: 'Restoring Balance',
+    Quest_ZamorakAlignment: 'True Devotee',
+    Quest_SongStones: 'Songstones',
     Quest_ElderGarou: 'A Room With A Garou',
     Quest_AMelodyRemebered: 'A Melody Remembered',
     Quest_GreatBodyRobbery: 'The Great Body Robbery',
@@ -160,8 +168,8 @@ const QUEST_IDS = {
 // list (tutorial steps, tasks) are left out.
 export function questChecklist(player, list) {
     const state = new Map();
-    for (const q of player?.quests || []) state.set(squash(questName(q)), q.complete ? 'done' : 'active');
-    return list.map(q => ({ ...q, state: state.get(squash(q.title)) || 'todo' }));
+    for (const q of player?.quests || []) state.set(questKey(questName(q)), q.complete ? 'done' : 'active');
+    return list.map(q => ({ ...q, state: state.get(questKey(q.title)) || 'todo' }));
 }
 
 // Quests done out of the wiki's quest list - the count /quests shows. The

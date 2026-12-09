@@ -39,8 +39,9 @@ constexpr size_t    kEventSize = 0x80;
 
 // ADominionPlayerController::PlayerChatComponent - Source: Assertions.inl. Only a
 // first guess: game patches move it, so ChatComponentOf() checks the class and
-// searches the controller when it's wrong.
-constexpr uintptr_t kControllerChatComponent = 0x1288;
+// searches the controller when it's wrong. Game 1.1 grew the controller by 0x40
+// before it.
+constexpr uintptr_t kControllerChatComponent = 0x12C8;
 constexpr uintptr_t kControllerScanEnd = 0x2000;
 uintptr_t g_ChatComponentOffset = kControllerChatComponent;
 bool g_ChatComponentMissingLogged = false;

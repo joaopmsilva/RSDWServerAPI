@@ -70,13 +70,15 @@ constexpr uintptr_t World_GameState         = 0x1E0;
 constexpr uintptr_t GameStateBase_AuthorityGameMode = 0x2C8;
 constexpr uintptr_t GameStateBase_PlayerArray       = 0x2D8;
 
-// ADominionGameStateBase - Source: RSDWSDK/CppSDK/SDK/Dominion_classes.hpp
+// ADominionGameStateBase - Source: RSDWSDK/CppSDK/SDK/Dominion_classes.hpp. Game 1.1
+// moved DisplayNameComponent and WorldHardcoreState by 0x10; both are looked up by
+// name first, these are fallbacks.
 constexpr uintptr_t DomGameState_bIsDedicatedServer  = 0x320;
 constexpr uintptr_t DomGameState_bIsCrossplayEnabled = 0x321;
 constexpr uintptr_t DomGameState_KickedUsers         = 0x358;
 constexpr uintptr_t DomGameState_BannedUsers         = 0x368;
-constexpr uintptr_t DomGameState_DisplayNameComponent = 0x3E8;
-constexpr uintptr_t DomGameState_WorldHardcoreState  = 0x420;
+constexpr uintptr_t DomGameState_DisplayNameComponent = 0x3F8;
+constexpr uintptr_t DomGameState_WorldHardcoreState  = 0x430;
 
 // UDisplayNameComponent - Source: RSDWSDK/CppSDK/SDK/Dominion_classes.hpp
 constexpr uintptr_t DisplayName_OriginalCharacterNames = 0xE0;

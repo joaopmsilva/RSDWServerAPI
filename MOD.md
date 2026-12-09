@@ -15,7 +15,8 @@
 
 ## 🧪 Compatibility
 
-Built against the Dragonwilds **Patch 1.0.2** Linux dedicated server (and working since 1.0). The mod reads the game's
+Built against the Dragonwilds **Patch 1.0.2** Linux dedicated server and updated for the fields **1.1 (Luminance)** moved
+(working since 1.0). The mod reads the game's
 memory, so a game update can move things it depends on. When that happens it says so instead of
 guessing: affected endpoints answer `503`, the log names what failed, `/api/diagnostics` (and the
 bot's private alert to admins) lists the broken checks, and some lookups fall back to scanning

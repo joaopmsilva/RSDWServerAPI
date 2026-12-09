@@ -1,4 +1,5 @@
 #include "dom_engine.h"
+#include "reflection.h"
 #include "../utils/memory.h"
 
 namespace DomEngine {
@@ -22,8 +23,10 @@ ServerInfo Engine::GetServerInfo() const {
             Mem::ReadU8(gameState + Offsets::DomGameState_bIsDedicatedServer) != 0;
         info.crossplayEnabled =
             Mem::ReadU8(gameState + Offsets::DomGameState_bIsCrossplayEnabled) != 0;
-        info.hardcoreState =
-            (int32_t)Mem::ReadU8(gameState + Offsets::DomGameState_WorldHardcoreState);
+        // Looked up by name: game 1.1 moved it.
+        int32_t hardcore = Reflect::Offset("DominionGameStateBase", "WorldHardcoreState");
+        info.hardcoreState = (int32_t)Mem::ReadU8(
+            gameState + (hardcore >= 0 ? (uintptr_t)hardcore : Offsets::DomGameState_WorldHardcoreState));
         info.valid = true;
     }
 
